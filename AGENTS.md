@@ -20,18 +20,33 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project-Specific Notes
 
-### Version 1.4.12 (Patch Upgrade - SemVer 2.0.0)
+### Version Management (SemVer 2.0.0)
 
-This is a PATCH version upgrade (1.4.11 → 1.4.12) following [SemVer 2.0.0](https://semver.org/) conventions.
+This project follows [SemVer 2.0.0](https://semver.org/) conventions for versioning.
 
-**Changes included in this patch upgrade:**
-- Node.js upgrade from v20 to v26
-- Next.js upgraded from v14.x to v16.5.3
-- Security vulnerabilities addressed (critical and high severity CVEs)
-- Dependency updates for compatibility with Node.js 26
+**When making changes, update the version in:**
+- `VERSION` file (format: `vX.Y.Z`)
+- `package.json` (`"version"` field)
 
-**Note on React:** React 19 was attempted but reverted due to compatibility issues with `react-transition-group@4.4.5`. The library still uses `ReactDOM.findDOMNode` which was removed in React 19. React 18.3.1 is currently in use. A future upgrade to Next.js 17 (when released) will be needed to use React 19, at which point `react-transition-group` v5 should be available.
+**Version Bump Guidelines:**
+- **PATCH (v1.4.x)**: Backwards-compatible bug fixes and dependency updates
+- **MINOR (v1.x.0)**: Backwards-compatible new features
+- **MAJOR (vX.0.0)**: Breaking changes
 
-**Backwards Compatibility:** All changes in this patch are dependency-related and maintain backwards compatibility with the existing codebase.
+**Note:** This branch (`upgrade-node-26`) contains a PATCH upgrade (1.4.11 → 1.4.12) for dependency-related changes.
+
+### Project Context
+
+This is a portfolio website built with Next.js. The project is intended to be deployed as a **Single-Page Application (SPA) hosted as a static site**. Next.js static exports are enabled via `output: 'export'` in `next.config.js`.
+
+**Key configuration:**
+- Static export mode: enabled (`next.config.js` has `output: 'export'`)
+- Node.js: 26.x (as specified in `.nvmrc` and `package.json`)
+- React: 18.3.1 (react-transition-group v4 does not yet support React 19)
+
+**Development Notes:**
+- Run `npm run dev` to start the development server
+- Run `npm run build` to create a static export in the `out/` directory
+- When `next dev` runs, it automatically generates `AGENTS.md` for AI agents
 
 <!-- END:project-specific-notes -->
