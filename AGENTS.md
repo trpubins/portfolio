@@ -22,7 +22,7 @@ This is a portfolio website built with Next.js. The project is intended to be de
 **Key configuration:**
 - Static export mode: enabled (`next.config.js` has `output: 'export'`)
 - Node.js: 26.x (as specified in `.nvmrc` and `package.json`)
-- React: 18.3.1 (react-transition-group v4 does not yet support React 19)
+- React: 18
 
 **Development Notes:**
 - Run `npm run dev` to start the development server
