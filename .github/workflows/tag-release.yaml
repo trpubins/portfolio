@@ -19,4 +19,4 @@ jobs:
           -H "Accept: application/vnd.github+json" \
           -H "Authorization: token ${{ secrets.PORTFOLIO_DEPLOY_PAT }}" \
           https://api.github.com/repos/trpubins/portfolio-deploy/dispatches \
-          -d '{"event_type":"triggered_by_repo_portfolio"}'
+          -d '{"event_type":"triggered_by_repo_portfolio","client_payload":{"node_version":"26.x"}}'
